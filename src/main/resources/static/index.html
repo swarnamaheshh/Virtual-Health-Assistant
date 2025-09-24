@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Virtual Health Assistant</title>
+  <link rel="stylesheet" href="styles/style.css" />
+  <!-- Font Awesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo"><i class="fas fa-heartbeat"></i> V-Health</div>
+      <div class="menu-icon" onclick="toggleMenu()">☰</div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+        <li><a href="#features"><i class="fas fa-star"></i> Features</a></li>
+        <li><a href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
+        <li><a href="login.html"><i class="fas fa-user"></i> Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Welcome to Your Virtual Health Assistant</h1>
+      <p>Manage your health reports, consult doctors, and stay informed.</p>
+      <a href="login.html" class="btn"><i class="fas fa-arrow-right"></i> Get Started</a>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <h2><i class="fas fa-star"></i> Key Features</h2>
+    <div class="feature-cards">
+      <div class="feature-card">
+        <i class="fas fa-file-medical fa-2x"></i>
+        <h3>Health Reports</h3>
+        <p>Upload, view, and analyze your medical history.</p>
+      </div>
+      <div class="feature-card">
+        <i class="fas fa-user-md fa-2x"></i>
+        <h3>Doctor Consultations</h3>
+        <p>Book appointments and get expert advice anytime.</p>
+      </div>
+      <div class="feature-card">
+        <i class="fas fa-robot fa-2x"></i>
+        <h3>Chat Assistant</h3>
+        <p>AI-powered chatbot for health tips and navigation help.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2><i class="fas fa-envelope"></i> Contact Us</h2>
+    <form class="contact-form">
+      <div class="input-group">
+        <i class="fas fa-user"></i>
+        <input type="text" placeholder="Your Name" required />
+      </div>
+      <div class="input-group">
+        <i class="fas fa-at"></i>
+        <input type="email" placeholder="Your Email" required />
+      </div>
+      <div class="input-group">
+        <i class="fas fa-comment"></i>
+        <textarea placeholder="Your Message" rows="4" required></textarea>
+      </div>
+      <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+    <p><i class="fas fa-copyright"></i> 2025 Virtual Health Assistant | All rights reserved</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

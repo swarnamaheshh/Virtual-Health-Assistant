@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Medical Report</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles/medical.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <!-- Script -->
+  <script defer src="js/medical.js"></script>
+</head>
+<body>
+  <header>
+    <h1><i class="fa-solid fa-file-medical"></i> Medical Report</h1>
+  </header>
+
+  <main class="container">
+    <section class="report-card">
+      <!-- Patient Info -->
+      <h2><i class="fa-solid fa-user"></i> Patient: <span id="patientName">Swarna A M</span></h2>
+      <p><i class="fa-solid fa-hashtag"></i> <strong>Report ID:</strong> <span id="reportId">MR2025072701</span></p>
+      <p><i class="fa-solid fa-calendar-days"></i> <strong>Date:</strong> <span id="reportDate">July 27, 2025</span></p>
+
+      <hr />
+
+      <!-- Medical Details -->
+      <p><i class="fa-solid fa-stethoscope"></i> <strong>Symptoms:</strong> <span id="symptoms">Fever, Cough, Headache</span></p>
+      <p><i class="fa-solid fa-heart-pulse"></i> <strong>Diagnosis:</strong> <span id="diagnosis">Mild Viral Infection</span></p>
+      <p><i class="fa-solid fa-pills"></i> <strong>Prescription:</strong> <span id="prescription">Paracetamol 500mg, Cough Syrup</span></p>
+      <p><i class="fa-solid fa-calendar-check"></i> <strong>Next Checkup:</strong> <span id="nextCheckup">August 2, 2025</span></p>
+
+      <hr />
+
+      <!-- Doctor Notes -->
+      <h3><i class="fa-solid fa-notes-medical"></i> Doctor’s Notes</h3>
+      <p id="doctorNotes">Continue medication for 5 days. Ensure proper hydration and rest. Revisit if symptoms persist.</p>
+
+      <hr />
+
+    <div class="scan-gallery" id="scanGallery">
+  <img id="scan1Preview" src="images/scan 1.webp" alt="Scan 1">
+  <img id="scan2Preview" src="images/scan 2.webp" alt="Scan 2">
+</div>
+
+
+      <!-- Upload Form -->
+      <form id="uploadForm">
+        <input type="file" id="scanFiles" name="files" accept="image/*" />
+        <button type="button" id="uploadBtn"><i class="fa-solid fa-upload"></i> Upload</button>
+      </form>
+
+      <!-- Action Buttons -->
+      <div class="button-group">
+        <button id="downloadBtn"><i class="fa-solid fa-download"></i> Download</button>
+        <button id="printBtn"><i class="fa-solid fa-print"></i> Print / Save as PDF</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

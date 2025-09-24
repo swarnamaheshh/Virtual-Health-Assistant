@@ -1,0 +1,122 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(120deg, #dceefc, #f5faff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.auth-container {
+  background-color: white;
+  padding: 40px 35px;
+  border-radius: 20px;
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.1);
+  width: 90%;
+  max-width: 550px; /* made wider */
+  text-align: center;
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 25px;
+  border-bottom: 1px solid #eee;
+}
+
+.tabs button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: none;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+  color: #444;
+}
+
+.tabs button.active {
+  border-bottom: 3px solid #6c9bcf;
+  font-weight: bold;
+  color: #6c9bcf;
+}
+
+.form-section {
+  display: none;
+  flex-direction: column;
+}
+
+.form-section.active {
+  display: flex;
+}
+
+form h2 {
+  color: #6c9bcf;
+  margin-bottom: 25px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+}
+
+input {
+  padding: 14px 16px;
+  margin: 12px 0;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  font-size: 15px;
+  outline: none;
+  transition: border 0.2s;
+}
+
+input:focus {
+  border-color: #6c9bcf;
+  box-shadow: 0 0 5px rgba(108, 155, 207, 0.3);
+}
+
+.btn {
+  padding: 14px;
+  background-color: #6c9bcf;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.btn:hover {
+  background-color: #5584aa;
+  transform: translateY(-2px);
+}
+
+.role-toggle {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin: 15px 0;
+  font-size: 15px;
+  color: #333;
+}
+
+@media screen and (max-width: 480px) {
+  .tabs {
+    flex-direction: column;
+  }
+
+  .auth-container {
+    padding: 25px 20px;
+  }
+}

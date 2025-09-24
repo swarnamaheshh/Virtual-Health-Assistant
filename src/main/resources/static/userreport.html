@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Health Report</title>
+  <link rel="stylesheet" href="styles/userreport.css" />
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+
+<body>
+  <header>
+    <h1><i class="fas fa-file-medical"></i> User Health Report</h1>
+  </header>
+
+  <section class="health-section">
+    <!-- Health Tracking -->
+    <div class="card">
+      <h2><i class="fas fa-heartbeat"></i> Track Your Health</h2>
+      <ul>
+        <li><i class="fas fa-tachometer-alt"></i> Blood Pressure: 120/80 mmHg</li>
+        <li><i class="fas fa-heart"></i> Heart Rate: 72 bpm</li>
+        <li><i class="fas fa-syringe"></i> Blood Sugar: 90 mg/dL</li>
+        <li><i class="fas fa-apple-alt"></i> Cholesterol: 180 mg/dL</li>
+      </ul>
+    </div>
+
+    <!-- Health Changes -->
+    <div class="card">
+      <h2><i class="fas fa-chart-line"></i> Recent Changes</h2>
+      <ul>
+        <li><i class="fas fa-weight"></i> Weight dropped from 65kg to 63kg</li>
+        <li><i class="fas fa-syringe"></i> Blood Sugar improved from 110 to 90 mg/dL</li>
+        <li><i class="fas fa-heart"></i> Heart Rate stabilized to 72 bpm</li>
+      </ul>
+    </div>
+
+    <!-- Appointment -->
+    <div class="card">
+      <h2><i class="fas fa-calendar-check"></i> Next Appointment</h2>
+      <p><i class="fas fa-calendar-alt"></i> Date: 2nd August 2025</p>
+      <p><i class="fas fa-clock"></i> Time: 10:30 AM</p>
+      <p><i class="fas fa-user-md"></i> Doctor: Dr. Ayesha Khan</p>
+      <button onclick="remindAppointment()"><i class="fas fa-bell"></i> Set Reminder</button>
+    </div>
+
+    <!-- Past Appointments -->
+    <div class="card">
+      <h2><i class="fas fa-history"></i> Past Appointments</h2>
+      <ul>
+        <li><i class="fas fa-calendar-day"></i> 15 July 2025 - Dr. Neha Sharma</li>
+        <li><i class="fas fa-calendar-day"></i> 01 July 2025 - Dr. Raj Verma</li>
+        <li><i class="fas fa-calendar-day"></i> 18 June 2025 - Dr. Ayesha Khan</li>
+      </ul>
+    </div>
+
+    <!-- Upload Lab Reports -->
+    <div class="card">
+      <h2><i class="fas fa-upload"></i> Upload Lab Reports</h2>
+      <input type="file" accept=".pdf,.jpg,.png" onchange="uploadLabReport(event)" />
+      <ul id="lab-report-list"></ul>
+    </div>
+
+    <!-- Doctor Notes -->
+    <div class="card">
+      <h2><i class="fas fa-notes-medical"></i> Doctor's Comments</h2>
+      <p><i class="fas fa-quote-left"></i> "Continue your diet and light exercises. Blood levels are improving well."</p>
+      <p>- <i class="fas fa-user-md"></i> Dr. Ayesha Khan</p>
+    </div>
+
+    <!-- Actions -->
+    <div class="card">
+      <h2><i class="fas fa-download"></i> Download Report</h2>
+      <button onclick="printReport()"><i class="fas fa-print"></i> Print</button>
+      <button onclick="downloadPDF()"><i class="fas fa-file-pdf"></i> Download PDF</button>
+    </div>
+  </section>
+
+  <script src="js/userreport.js"></script>
+</body>
+
+</html>

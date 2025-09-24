@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>V-Health — Dashboard</title>
+  <link rel="stylesheet" href="styles/dashboard.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <header class="navbar">
+  <div class="logo">V-Health</div>
+  <nav>
+    <a href="dashboard.html" class="nav-link">Dashboard</a>
+    <a href="logout.html" class="nav-link logout">Logout</a>
+  </nav>
+</header>
+
+  <!-- Dashboard -->
+  <main id="dashboardMain">
+    <h1>Welcome, <span id="profileNameText">User</span>!</h1>
+
+    <div class="card-container">
+      <div class="card" id="profileCard">
+        <h3><i class="fa-solid fa-user"></i> Profile</h3>
+        <p id="profileEmailText">you@example.com</p>
+        <button id="openProfileBtn" class="btn-small">Edit</button>
+      </div>
+
+      <div class="card" id="appointmentCard">
+        <h3><i class="fa-solid fa-calendar-check"></i> Book Appointment</h3>
+        <p>Schedule a consultation</p>
+      </div>
+
+      <div class="card" id="symptomCard">
+        <h3><i class="fa-solid fa-stethoscope"></i> Symptom Checker</h3>
+        <p>Describe symptoms to analyze</p>
+      </div>
+
+      <div class="card" id="chatbotCard">
+        <h3><i class="fa-solid fa-robot"></i> Chatbot</h3>
+        <p>Ask V-Health</p>
+      </div>
+
+      <div class="card" id="voiceCard">
+        <h3><i class="fa-solid fa-microphone"></i> Voice Assistant</h3>
+        <p>Speak to control</p>
+        <button class="btn-small" onclick="startListening()">🎤 Speak</button>
+      </div>
+
+      <div class="card" id="healthReportCard">
+        <h3><i class="fa-solid fa-file-medical"></i> Health Report</h3>
+        <p>View health reports</p>
+      </div>
+
+      <div class="card" id="userReportCard">
+        <h3><i class="fa-solid fa-address-card"></i> User Report</h3>
+        <p>Your personal reports</p>
+      </div>
+
+      <div class="card" id="medicalCard">
+        <h3><i class="fa-solid fa-notes-medical"></i> Medical</h3>
+        <p>Medical history</p>
+      </div>
+
+      
+
+  <!-- Full-page sections (hidden by default) -->
+  <section id="healthReportSection" class="page-section hidden">
+    <button class="back-btn" onclick="showDashboard()">← Back</button>
+    <h2><i class="fa-solid fa-file-medical"></i> Health Reports</h2>
+    <div id="healthReportContent" class="report-list">Loading...</div>
+  </section>
+
+  <section id="userReportSection" class="page-section hidden">
+    <button class="back-btn" onclick="showDashboard()">← Back</button>
+    <h2><i class="fa-solid fa-address-card"></i> User Reports</h2>
+    <div id="userReportContent" class="report-list">Loading...</div>
+  </section>
+
+  <section id="medicalSection" class="page-section hidden">
+    <button class="back-btn" onclick="showDashboard()">← Back</button>
+    <h2><i class="fa-solid fa-notes-medical"></i> Medical History</h2>
+    <div id="medicalReportContent" class="report-list">Loading...</div>
+  </section>
+
+  <section id="doctorSection" class="page-section hidden">
+    <button class="back-btn" onclick="showDashboard()">← Back</button>
+    <h2><i class="fa-solid fa-user-doctor"></i> Doctors</h2>
+    <div id="doctorList" class="report-list">Loading...</div>
+  </section>
+
+  <!-- ===== Modals (Profile, Symptom, Appointment, Chatbot) ===== -->
+  <!-- Profile Modal -->
+  <div class="modal" id="profileModal" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <span class="close" data-close="profileModal">&times;</span>
+      <h3><i class="fa-solid fa-user-gear"></i> Profile Settings</h3>
+      <label>Name</label>
+      <input id="profileName" type="text" placeholder="Name" />
+      <label>Email</label>
+      <input id="profileEmail" type="email" placeholder="Email" />
+      <label>New password (optional)</label>
+      <input id="profilePassword" type="password" placeholder="Password" />
+      <button id="saveProfileBtn" class="btn-small">Save</button>
+      <p id="profileStatus" class="status-text"></p>
+    </div>
+  </div>
+
+  <!-- Symptom Modal -->
+  <div class="modal" id="symptomModal" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <span class="close" data-close="symptomModal">&times;</span>
+      <h3><i class="fa-solid fa-stethoscope"></i> Symptom Checker</h3>
+      <textarea id="symptomInput" rows="4" placeholder="Describe your symptoms..."></textarea>
+      <button id="analyzeBtn" class="btn-small">Analyze</button>
+      <p id="symptomResult" class="status-text"></p>
+    </div>
+  </div>
+
+  <!-- Appointment Modal -->
+  <div class="modal" id="appointmentModal" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <span class="close" data-close="appointmentModal">&times;</span>
+      <h3><i class="fa-solid fa-calendar-check"></i> Book Appointment</h3>
+
+      <label for="userName">Your Name</label>
+      <input id="userName" type="text" placeholder="Enter your name" />
+
+      <label for="date">Appointment Date & Time</label>
+      <input id="date" type="datetime-local" />
+
+      <label for="appointmentDoctorSelect">Select Doctor</label>
+      <select id="appointmentDoctorSelect"><option>Loading...</option></select>
+
+      <p id="appointmentStatus" class="status-text"></p>
+      <button id="submitAppointmentBtn" class="btn-small">Book Appointment</button>
+    </div>
+  </div>
+
+  <!-- Chatbot Modal -->
+  <div class="modal" id="chatbotModal" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <span class="close" data-close="chatbotModal">&times;</span>
+      <h3><i class="fa-solid fa-robot"></i> Chat with V-Health</h3>
+      <div id="chatDisplay" class="chat-display" aria-live="polite"></div>
+      <div class="chat-input-row">
+        <input id="chatInput" type="text" placeholder="Type your message..." />
+        <button id="sendChatBtn" class="btn-small"><i class="fa-solid fa-paper-plane"></i> Send</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

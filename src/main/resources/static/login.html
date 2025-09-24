@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login - Virtual Health Assistant</title>
+  <link rel="stylesheet" href="global.css" />
+  <link rel="stylesheet" href="styles/login.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="auth-container">
+    <div class="tabs">
+      <button onclick="showForm('login')" class="active">Login</button>
+      <button onclick="showForm('signup')">Sign Up</button>
+      <button onclick="showForm('forgot')">Forgot Password</button>
+    </div>
+
+    <!-- Login Form -->
+    <form id="loginForm" class="form-section active">
+      <h2>Login to V-Health</h2>
+      <div class="role-toggle">
+        <label><input type="radio" name="role" value="user" checked /> User</label>
+        <label><input type="radio" name="role" value="admin" /> Admin</label>
+      </div>
+      <div class="input-group">
+        <i class="fas fa-envelope"></i>
+        <input type="email" placeholder="Email" required />
+      </div>
+      <div class="input-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" placeholder="Password" required />
+      </div>
+      <button type="submit" class="btn"><i class="fas fa-sign-in-alt"></i> Login</button>
+    </form>
+
+    <!-- Sign Up Form -->
+    <form id="signupForm" class="form-section">
+      <h2>Create Your Account</h2>
+      <div class="input-group">
+        <i class="fas fa-user"></i>
+        <input type="text" placeholder="Full Name" required />
+      </div>
+      <div class="input-group">
+        <i class="fas fa-envelope"></i>
+        <input type="email" placeholder="Email" required />
+      </div>
+      <div class="input-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" placeholder="Password" required />
+      </div>
+      <div class="input-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" placeholder="Confirm Password" required />
+      </div>
+      <button type="submit" class="btn"><i class="fas fa-user-plus"></i> Sign Up</button>
+    </form>
+
+    <!-- Forgot Password -->
+    <form id="forgotForm" class="form-section">
+      <h2>Reset Password</h2>
+      <div class="input-group">
+        <i class="fas fa-envelope"></i>
+        <input type="email" placeholder="Enter your registered email" required />
+      </div>
+      <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> Send Reset Link</button>
+    </form>
+  </div>
+
+  <script src="js/login.js"></script>
+</body>
+</html>
